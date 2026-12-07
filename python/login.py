@@ -14,11 +14,17 @@ while True:
         print("Password is Incorrect!\n")
     break
 
-print("\n-----Login Form-----\n")
-user_email = input("Enter your email: ")
-user_pass = input("Enter your password: ")
-if user_email == email and user_pass == password:
-    print("Login sucessfully!")
-else:
-    print("Invalid email or password please try again !")
+counter = 3
+while counter>0:
+    print("\n-----Login Form-----")
+    user_email = input("Enter your email: ")
+    user_pass = input("Enter your password: ")
+    if user_email == email and user_pass == password:
+        print("Login sucessfully!")
+        break
+    elif user_pass != password:
+        counter -= 1
+        print(f"Incorrect password: {counter} tries left")
+if counter == 0:
+    print("Out of attempts")
 
